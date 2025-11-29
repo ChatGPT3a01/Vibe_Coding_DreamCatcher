@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理控制台 - Vibe Coding 捕夢網</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: rgba(26, 31, 58, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .dashboard-title h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-title p {
+            color: #b8c5e0;
+            font-size: 0.9rem;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(75, 123, 236, 0.3);
+        }
+
+        .action-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(75, 123, 236, 0.6);
+        }
+
+        .action-link.logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: rgba(26, 31, 58, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 10px;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(75, 123, 236, 0.4);
+        }
+
+        .card-header h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+        }
+
+        .config-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-field label {
+            color: #b8c5e0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-field input,
+        .form-field select {
+            padding: 12px;
+            background: rgba(37, 43, 74, 0.6);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(75, 123, 236, 0.2);
+        }
+
+        .form-field select {
+            cursor: pointer;
+        }
+
+        .form-field select option {
+            background: #1a1f3a;
+            color: #ffffff;
+        }
+
+        .save-btn {
+            padding: 12px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #b8c5e0;
+        }
+
+        .stat-value {
+            color: #4facfe;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: slideInRight 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-decoration"></div>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h1><i class="fas fa-cog"></i> 管理控制台</h1>
+                <p>Vibe Coding 捕夢網 v2.0 系統管理</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="/" class="action-link"><i class="fas fa-home"></i> 返回首頁</a>
+                <a href="/admin/logout" class="action-link logout"><i class="fas fa-sign-out-alt"></i> 登出</a>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- API Keys 與模型設定 -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">🔑</div>
+                    <h3>AI API Keys 與模型設定</h3>
+                </div>
+                <form class="config-form" id="apiForm">
+                    <div class="form-field">
+                        <label>OpenAI API Key</label>
+                        <input type="password" name="openai_api_key" placeholder="sk-..." value="{{ config.openai_api_key or '' }}">
+                    </div>
+                    <div class="form-field">
+                        <label>Google AI API Key</label>
+                        <input type="password" name="google_api_key" placeholder="AIza..." value="{{ config.google_api_key or '' }}">
+                    </div>
+                    <div class="form-field">
+                        <label>預設 AI 提供者</label>
+                        <select name="default_ai_provider" id="default_ai_provider">
+                            <option value="openai" {{ 'selected' if config.default_ai_provider == 'openai' else '' }}>OpenAI</option>
+                            <option value="google" {{ 'selected' if config.default_ai_provider == 'google' else '' }}>Google AI Studio</option>
+                        </select>
+                    </div>
+                    <div class="form-field" id="default_openai_models">
+                        <label>預設 OpenAI 模型</label>
+                        <select name="default_openai_model">
+                            <option value="gpt-4o" {{ 'selected' if config.default_openai_model == 'gpt-4o' else '' }}>GPT-4o (最新)</option>
+                            <option value="gpt-4-turbo" {{ 'selected' if config.default_openai_model == 'gpt-4-turbo' else '' }}>GPT-4 Turbo</option>
+                            <option value="gpt-4" {{ 'selected' if config.default_openai_model == 'gpt-4' else '' }}>GPT-4</option>
+                        </select>
+                    </div>
+                    <div class="form-field" id="default_google_models" style="display: none;">
+                        <label>預設 Gemini 模型</label>
+                        <select name="default_google_model">
+                            <option value="gemini-2.5-flash" {{ 'selected' if config.default_google_model == 'gemini-2.5-flash' else '' }}>Gemini 2.5 Flash (最新)</option>
+                            <option value="gemini-2.5-pro" {{ 'selected' if config.default_google_model == 'gemini-2.5-pro' else '' }}>Gemini 2.5 Pro</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> 儲存 AI 設定</button>
+                </form>
+            </div>
+
+            <!-- Line Bot 設定 -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">🤖</div>
+                    <h3>Line Bot 設定</h3>
+                </div>
+                <form class="config-form" id="lineBotForm">
+                    <div class="form-field">
+                        <label>Line Channel Access Token</label>
+                        <input type="password" name="line_channel_access_token" placeholder="輸入 Line Channel Access Token" value="{{ config.line_channel_access_token or '' }}">
+                    </div>
+                    <div class="form-field">
+                        <label>Line Channel Secret</label>
+                        <input type="password" name="line_channel_secret" placeholder="輸入 Line Channel Secret" value="{{ config.line_channel_secret or '' }}">
+                    </div>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> 儲存 Line Bot 設定</button>
+                </form>
+            </div>
+
+            <!-- Google 服務設定 -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h3>Google 服務設定</h3>
+                </div>
+                <form class="config-form" id="googleForm">
+                    <div class="form-field">
+                        <label>Google Sheets URL</label>
+                        <input type="text" name="google_sheet_url" placeholder="https://docs.google.com/spreadsheets/..." value="{{ config.google_sheet_url or '' }}">
+                    </div>
+                    <div class="form-field">
+                        <label>Google Form URL</label>
+                        <input type="text" name="google_form_url" placeholder="https://docs.google.com/forms/..." value="{{ config.google_form_url or '' }}">
+                    </div>
+                    <div class="form-field">
+                        <label>GAS Web App URL</label>
+                        <input type="text" name="gas_web_app_url" placeholder="https://script.google.com/macros/..." value="{{ config.gas_web_app_url or '' }}">
+                    </div>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> 儲存 Google 設定</button>
+                </form>
+            </div>
+
+            <!-- 系統統計 -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <h3>系統統計</h3>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">今日生成次數</span>
+                    <span class="stat-value" id="todayCount">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">總生成次數</span>
+                    <span class="stat-value" id="totalCount">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">系統版本</span>
+                    <span class="stat-value">v2.0.0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">系統狀態</span>
+                    <span class="stat-value" style="color: #10b981;">運行中</span>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <h3>快速操作</h3>
+                </div>
+                <div class="config-form">
+                    <button class="save-btn" style="background: linear-gradient(135deg, #4facfe, #00f2fe);" onclick="window.open('/teach', '_blank')">
+                        <i class="fas fa-book"></i> 查看教學文件
+                    </button>
+                    <button class="save-btn" style="background: linear-gradient(135deg, #667eea, #764ba2);" onclick="testConnection()">
+                        <i class="fas fa-plug"></i> 測試 AI 連線
+                    </button>
+                    <button class="save-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706);" onclick="clearCache()">
+                        <i class="fas fa-trash"></i> 清除快取
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // AI 提供者切換邏輯
+        const aiProviderSelect = document.getElementById('default_ai_provider');
+        const openaiModels = document.getElementById('default_openai_models');
+        const googleModels = document.getElementById('default_google_models');
+
+        if (aiProviderSelect) {
+            // 初始化顯示
+            updateModelDisplay();
+
+            // 監聽切換事件
+            aiProviderSelect.addEventListener('change', updateModelDisplay);
+        }
+
+        function updateModelDisplay() {
+            if (aiProviderSelect.value === 'openai') {
+                openaiModels.style.display = 'flex';
+                googleModels.style.display = 'none';
+            } else {
+                openaiModels.style.display = 'none';
+                googleModels.style.display = 'flex';
+            }
+        }
+
+        // 儲存 API Keys
+        document.getElementById('apiForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await saveConfig(new FormData(this));
+        });
+
+        // 儲存 Line Bot 設定
+        document.getElementById('lineBotForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await saveConfig(new FormData(this));
+        });
+
+        // 儲存 Google 設定
+        document.getElementById('googleForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await saveConfig(new FormData(this));
+        });
+
+        // 儲存設定函數
+        async function saveConfig(formData) {
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            try {
+                const response = await fetch('/admin/config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('設定已成功儲存！', 'success');
+                } else {
+                    showNotification('儲存失敗：' + result.error, 'error');
+                }
+            } catch (error) {
+                showNotification('連線錯誤：' + error.message, 'error');
+            }
+        }
+
+        // 測試連線
+        async function testConnection() {
+            showNotification('正在測試連線...', 'info');
+
+            try {
+                const response = await fetch('/health');
+                const result = await response.json();
+
+                if (result.status === 'healthy') {
+                    showNotification('✓ 系統連線正常', 'success');
+                } else {
+                    showNotification('✗ 系統連線異常', 'error');
+                }
+            } catch (error) {
+                showNotification('✗ 連線測試失敗', 'error');
+            }
+        }
+
+        // 清除快取
+        function clearCache() {
+            if (confirm('確定要清除快取嗎？')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                showNotification('快取已清除', 'success');
+            }
+        }
+
+        // 顯示通知
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+
+            const colors = {
+                success: 'linear-gradient(135deg, #10b981, #059669)',
+                error: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                info: 'linear-gradient(135deg, #4facfe, #00f2fe)'
+            };
+
+            notification.style.background = colors[type] || colors.success;
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // 頁面載入
+        console.log('%c🎛️ Vibe Coding 捕夢網 - 管理控制台', 'color: #4facfe; font-size: 16px; font-weight: bold');
+        console.log('%c系統版本：v2.0.0', 'color: #00f2fe; font-size: 12px');
+    </script>
+</body>
+</html>

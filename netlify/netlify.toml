@@ -1,0 +1,36 @@
+# Netlify 配置檔案
+# Vibe Coding 捕夢網 - Netlify 版
+# 作者：阿亮老師（3A科技研究室）
+
+[build]
+  # 發佈目錄（靜態網站檔案位置）
+  publish = "public"
+
+  # Functions 目錄
+  functions = "functions"
+
+  # 不需要建置命令（純靜態網站）
+  command = ""
+
+# 重定向規則
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# 自訂標頭
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# 針對 API 路徑的 CORS 標頭
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"

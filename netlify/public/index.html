@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 捕夢網 v3.0 - AI 提示詞生成系統</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-decoration"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌟</span>
+                <h1>Vibe Coding 捕夢網</h1>
+            </div>
+            <p class="subtitle">AI 驅動的提示詞生成系統 v3.0</p>
+            <div class="author-info">
+                <p>© 2025 曾慶良 (阿亮老師) - 3A科技研究室</p>
+                <p class="usage-terms">提供個人學習，嚴禁營利用途</p>
+            </div>
+        </header>
+
+        <div class="form-container">
+            <form id="promptForm">
+                <!-- 步驟 1：選擇專案類型 -->
+                <section class="form-section">
+                    <h2><span class="step-number">1</span> 選擇專案類型</h2>
+                    <div class="project-type-grid">
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="網頁應用" required>
+                            <div class="card-content">
+                                <span class="card-icon">🌐</span>
+                                <span class="card-label">網頁應用</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="圖片生成">
+                            <div class="card-content">
+                                <span class="card-icon">🖼️</span>
+                                <span class="card-label">圖片生成</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="音樂創作">
+                            <div class="card-content">
+                                <span class="card-icon">🎵</span>
+                                <span class="card-label">音樂創作</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="影片製作">
+                            <div class="card-content">
+                                <span class="card-icon">🎬</span>
+                                <span class="card-label">影片製作</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="互動簡報">
+                            <div class="card-content">
+                                <span class="card-icon">📊</span>
+                                <span class="card-label">互動簡報</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="GAS 專案">
+                            <div class="card-content">
+                                <span class="card-icon">📋</span>
+                                <span class="card-label">GAS 專案</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="Line AI 機器人">
+                            <div class="card-content">
+                                <span class="card-icon">🤖</span>
+                                <span class="card-label">Line AI 機器人</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="遊戲開發">
+                            <div class="card-content">
+                                <span class="card-icon">🎮</span>
+                                <span class="card-label">遊戲開發</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="數據視覺化">
+                            <div class="card-content">
+                                <span class="card-icon">📈</span>
+                                <span class="card-label">數據視覺化</span>
+                            </div>
+                        </label>
+                        <label class="project-type-card">
+                            <input type="radio" name="project_type" value="其他專案">
+                            <div class="card-content">
+                                <span class="card-icon">✨</span>
+                                <span class="card-label">其他專案</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 步驟 2：選擇風格/技術 (動態區塊) -->
+                <section class="form-section" id="step2Section">
+                    <h2><span class="step-number">2</span> <span id="step2Title">選擇技術/風格</span></h2>
+                    <div id="step2Content">
+                        <!-- 預設：程式開發類選項 -->
+                        <div id="techOptions" class="options-group">
+                            <div class="help-text" style="margin-bottom: 20px; padding: 15px; background: rgba(99, 102, 241, 0.1); border-radius: 8px; border-left: 4px solid #6366f1;">
+                                <strong>💡 快速選擇：</strong>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+                                    <button type="button" class="quick-select-btn" data-preset="web-basic">🌐 基礎網頁</button>
+                                    <button type="button" class="quick-select-btn" data-preset="web-advanced">🚀 進階網頁</button>
+                                    <button type="button" class="quick-select-btn" data-preset="ai-chatbot">🤖 AI 機器人</button>
+                                    <button type="button" class="quick-select-btn" data-preset="line-bot">💬 Line Bot</button>
+                                </div>
+                            </div>
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>前端技術</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="HTML"><span>HTML</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="CSS"><span>CSS</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="JavaScript"><span>JavaScript</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="React"><span>React</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Vue.js"><span>Vue.js</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>後端技術</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Python"><span>Python</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Flask"><span>Flask</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Node.js"><span>Node.js</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Express"><span>Express</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>AI 與數據</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="OpenAI API"><span>OpenAI API</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google AI"><span>Google AI</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Line Bot API"><span>Line Bot API</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>其他工具</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google Sheets"><span>Google Sheets</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Firebase"><span>Firebase</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="MongoDB"><span>MongoDB</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 音樂創作類選項 -->
+                        <div id="musicOptions" class="options-group" style="display: none;">
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>音樂風格</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="流行"><span>流行 Pop</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="搖滾"><span>搖滾 Rock</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="電子"><span>電子 Electronic</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="古典"><span>古典 Classical</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="爵士"><span>爵士 Jazz</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>情緒氛圍</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="歡快"><span>歡快 Upbeat</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="抒情"><span>抒情 Emotional</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="激昂"><span>激昂 Energetic</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="放鬆"><span>放鬆 Relaxing</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>語言</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="中文歌詞"><span>中文歌詞</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="英文歌詞"><span>英文歌詞</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="純音樂"><span>純音樂</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 影片製作類選項 -->
+                        <div id="videoOptions" class="options-group" style="display: none;">
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>影片類型</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="廣告短片"><span>廣告短片</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="MV"><span>音樂 MV</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="教學影片"><span>教學影片</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="動畫"><span>動畫</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>視覺風格</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="電影感"><span>電影感</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="動漫風"><span>動漫風</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="寫實"><span>寫實</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="科幻"><span>科幻</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 圖片生成類選項 -->
+                        <div id="imageOptions" class="options-group" style="display: none;">
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>藝術風格</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="寫實照片"><span>寫實照片</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="插畫"><span>插畫</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="動漫"><span>動漫</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="油畫"><span>油畫</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="水彩"><span>水彩</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>用途</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Logo設計"><span>Logo 設計</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="海報"><span>海報</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="社群貼文"><span>社群貼文</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="產品展示"><span>產品展示</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GAS 專案類選項 -->
+                        <div id="gasOptions" class="options-group" style="display: none;">
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>整合服務</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google Sheets"><span>Google Sheets</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google Forms"><span>Google Forms</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Gmail"><span>Gmail</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google Calendar"><span>Google Calendar</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Google Drive"><span>Google Drive</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>觸發方式</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="時間觸發"><span>時間觸發</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="表單提交觸發"><span>表單提交觸發</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="手動執行"><span>手動執行</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="Web App"><span>Web App</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 簡報類選項 -->
+                        <div id="slideOptions" class="options-group" style="display: none;">
+                            <div class="tech-grid">
+                                <div class="tech-category">
+                                    <h3>簡報類型</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="商業提案"><span>商業提案</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="教學課程"><span>教學課程</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="產品發表"><span>產品發表</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="研究報告"><span>研究報告</span></label>
+                                </div>
+                                <div class="tech-category">
+                                    <h3>風格</h3>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="專業商務"><span>專業商務</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="簡約現代"><span>簡約現代</span></label>
+                                    <label class="tech-checkbox"><input type="checkbox" name="technologies" value="活潑創意"><span>活潑創意</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 步驟 3：專案主題 -->
+                <section class="form-section">
+                    <h2><span class="step-number">3</span> 專案主題與描述</h2>
+                    <div class="input-group">
+                        <label for="theme">請描述您想要建立的專案主題</label>
+                        <textarea id="theme" name="theme" rows="4" placeholder="例如：建立一個互動式的音樂視覺化網頁..." required></textarea>
+                    </div>
+                </section>
+
+                <!-- 步驟 4：開發流程 -->
+                <section class="form-section">
+                    <h2><span class="step-number">4</span> 詳細描述（選填）</h2>
+                    <div class="input-group">
+                        <label for="workflow">請詳細描述您的需求或操作流程</label>
+                        <textarea id="workflow" name="workflow" rows="6" placeholder="例如：&#10;1. 使用者上傳檔案&#10;2. 系統處理並生成結果&#10;3. 可以下載或分享..."></textarea>
+                    </div>
+                </section>
+
+                <!-- 步驟 5：AI 設定 -->
+                <section class="form-section">
+                    <h2><span class="step-number">5</span> AI 模型設定</h2>
+                    <div class="ai-settings">
+                        <div class="input-group">
+                            <label for="ai_provider">選擇 AI 提供者</label>
+                            <select id="ai_provider" name="ai_provider" required>
+                                <option value="google">Google AI Studio (推薦)</option>
+                                <option value="openai">OpenAI</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" id="openai_models" style="display: none;">
+                            <label for="openai_model">選擇 OpenAI 模型</label>
+                            <select id="openai_model" name="ai_model">
+                                <option value="gpt-4o">GPT-4o (最新)</option>
+                                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" id="google_models">
+                            <label for="google_model">選擇 Gemini 模型</label>
+                            <select id="google_model" name="ai_model">
+                                <option value="gemini-2.5-flash">Gemini 2.5 Flash (推薦)</option>
+                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="api_key">API Key</label>
+                            <input type="password" id="api_key" name="api_key" placeholder="請輸入您的 API Key" required>
+                            <small class="help-text">您的 API Key 僅用於本次請求，不會被儲存</small>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="generateBtn">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">生成 Vibe Coding 提示詞</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 結果顯示區 -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-header">
+                <h2><span id="resultIcon">🎉</span> 生成結果</h2>
+                <button id="copyBtn" class="copy-btn">📋 複製全部</button>
+            </div>
+
+            <!-- AI 工具推薦區塊 -->
+            <div id="aiToolsSection" class="ai-tools-section">
+                <h3>🛠️ 推薦 AI 工具</h3>
+                <div id="aiToolsGrid" class="ai-tools-grid"></div>
+            </div>
+
+            <div class="result-content" id="resultContent"></div>
+            <div class="result-actions">
+                <button id="downloadBtn" class="action-btn">💾 下載為文字檔</button>
+                <button id="newPromptBtn" class="action-btn">🔄 建立新提示詞</button>
+            </div>
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>AI 正在生成您的 Vibe Coding 提示詞...</p>
+                <p class="loading-tips">這可能需要 10-30 秒，請稍候</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 曾慶良 (阿亮老師) - 3A科技研究室</p>
+        <p>提供個人學習，嚴禁營利用途</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #8896b5;">✨ Netlify 版本 v3.0 - Serverless Functions</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

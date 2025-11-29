@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(dir:*)",
+      "Bash(python -m py_compile:*)",
+      "Bash(test:*)",
+      "Bash(python:*)",
+      "Bash(netlify:*)",
+      "WebSearch",
+      "Bash(del /q \"Vibe_Coding捕夢網專案.zip\" \"快速啟動指南.md\" \"UPGRADE_GUIDE_V2.md\" \"V2_IMPLEMENTATION_STATUS.md\" \"使用教學.md\" \"版本說明.md\" \"社群貼文.md\")",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

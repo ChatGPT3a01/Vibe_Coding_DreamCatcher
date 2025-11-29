@@ -1,0 +1,37 @@
+# Netlify
+.netlify/
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables (雖然這個專案不使用 .env，但還是加入以防萬一)
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+
+# Temporary files
+*.tmp
+temp/

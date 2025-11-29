@@ -1,0 +1,12 @@
+{
+  "google_sheet_url": "",
+  "google_form_url": "",
+  "gas_web_app_url": "",
+  "openai_api_key": "",
+  "google_api_key": "AIzaSyDp6ac8zIF2Hj57Qr4GksV0GrUuO759l7s",
+  "default_ai_provider": "google",
+  "default_openai_model": "gpt-4o",
+  "default_google_model": "gemini-2.5-flash",
+  "line_channel_access_token": "",
+  "line_channel_secret": ""
+}

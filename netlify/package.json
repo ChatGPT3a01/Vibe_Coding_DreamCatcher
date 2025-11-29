@@ -1,0 +1,26 @@
+{
+  "name": "vibe-coding-dreamcatcher-netlify",
+  "version": "2.0.0",
+  "description": "Vibe Coding 捕夢網 - AI 提示詞生成系統 (Netlify 版本)",
+  "main": "functions/generate.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build needed for static site'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "vibe-coding",
+    "ai",
+    "prompt-generator",
+    "netlify",
+    "serverless"
+  ],
+  "author": "曾慶良 (阿亮老師) - 3A科技研究室",
+  "license": "MIT",
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
