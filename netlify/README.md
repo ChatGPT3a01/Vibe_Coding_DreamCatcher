@@ -3,6 +3,13 @@
 AI 驅動的提示詞生成系統 - Netlify Serverless 部署版
 作者：曾慶良 (阿亮老師) - 3A科技研究室
 
+## 線上體驗 & 原始碼
+
+- **線上版**：https://vibe-coding-gem.netlify.app/
+- **GitHub**：https://github.com/ChatGPT3a01/Vibe_Coding_DreamCatcher
+
+---
+
 ## 專案簡介
 
 這是 **Vibe Coding 捕夢網 v3.0** 的 Netlify 部署版本，使用純靜態網站 + Netlify Functions (Serverless) 架構。
@@ -49,7 +56,14 @@ netlify/
 
 ### 方法一：透過網頁界面（推薦）
 
-#### 步驟 1：上傳到 GitHub
+#### 步驟 1：從 GitHub 複製專案
+
+```bash
+git clone https://github.com/ChatGPT3a01/Vibe_Coding_DreamCatcher.git
+cd Vibe_Coding_DreamCatcher/netlify
+```
+
+或自行上傳到您的 GitHub：
 
 ```bash
 cd netlify
@@ -57,7 +71,7 @@ git init
 git add .
 git commit -m "Vibe Coding v3.0 Netlify版"
 git branch -M main
-git remote add origin https://github.com/你的帳號/repo名稱.git
+git remote add origin https://github.com/您的帳號/您的repo名稱.git
 git push -u origin main
 ```
 
@@ -168,8 +182,8 @@ Netlify 免費方案包含：
 
 ### AI API 費用（使用者自付）
 
-- **GPT-4o**: ~$0.005/1K tokens
-- **GPT-3.5**: ~$0.0005/1K tokens
+- **GPT-5.6 Terra**: ~$0.005/1K tokens
+- **GPT-5.6 Luna**: ~$0.0005/1K tokens
 - **Gemini Flash**: 免費層級每分鐘 15 次
 - **Gemini Pro**: 前 50 次請求/天免費
 

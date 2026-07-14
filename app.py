@@ -148,8 +148,8 @@ system_config = {
     'openai_api_key': '',
     'google_api_key': '',
     'default_ai_provider': 'google',
-    'default_openai_model': 'gpt-4o',
-    'default_google_model': 'gemini-2.5-flash',
+    'default_openai_model': 'gpt-5.6-terra',
+    'default_google_model': 'gemini-3.5-flash',
     'line_channel_access_token': '',
     'line_channel_secret': ''
 }
@@ -364,7 +364,7 @@ def get_category_user_prompt(project_type, theme, workflow, technologies, output
     return category_templates.get(project_type, default_template)
 
 
-def init_ai_clients(openai_key=None, google_key=None, model_name='gemini-2.5-flash'):
+def init_ai_clients(openai_key=None, google_key=None, model_name='gemini-3.5-flash'):
     """初始化 AI 客戶端"""
     global openai_client, gemini_model
 
@@ -460,8 +460,8 @@ def admin_config():
             'openai_api_key': data.get('openai_api_key', ''),
             'google_api_key': data.get('google_api_key', ''),
             'default_ai_provider': data.get('default_ai_provider', 'openai'),
-            'default_openai_model': data.get('default_openai_model', 'gpt-4o'),
-            'default_google_model': data.get('default_google_model', 'gemini-2.0-flash-exp'),
+            'default_openai_model': data.get('default_openai_model', 'gpt-5.6-terra'),
+            'default_google_model': data.get('default_google_model', 'gemini-3.5-flash'),
             'line_channel_access_token': data.get('line_channel_access_token', ''),
             'line_channel_secret': data.get('line_channel_secret', '')
         })
@@ -493,9 +493,9 @@ def generate_prompt():
         ai_provider = system_config.get('default_ai_provider', 'openai')
 
         if ai_provider == 'openai':
-            ai_model = system_config.get('default_openai_model', 'gpt-4o')
+            ai_model = system_config.get('default_openai_model', 'gpt-5.6-terra')
         else:
-            ai_model = system_config.get('default_google_model', 'gemini-2.0-flash-exp')
+            ai_model = system_config.get('default_google_model', 'gemini-3.5-flash')
 
         # 初始化 AI 客戶端（使用系統設定的 API Key）
         if ai_provider == 'openai':

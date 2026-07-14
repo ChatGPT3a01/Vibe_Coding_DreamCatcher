@@ -11,7 +11,19 @@
       "Bash(del /q \"Vibe_Coding捕夢網專案.zip\" \"快速啟動指南.md\" \"UPGRADE_GUIDE_V2.md\" \"V2_IMPLEMENTATION_STATUS.md\" \"使用教學.md\" \"版本說明.md\" \"社群貼文.md\")",
       "Bash(git init:*)",
       "Bash(git add:*)",
-      "Bash(git reset:*)"
+      "Bash(git reset:*)",
+      "Bash(gh:*)",
+      "Bash(winget install:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nVibe Coding 捕夢網 v3.0 - 類別專屬提示詞 + AI 工具推薦\n\n新功能：\n- 10 種專案類別（網頁應用、圖片生成、音樂創作、影片製作等）\n- 類別專屬提示詞模板\n- AI 工具推薦（Midjourney、Suno、Runway、Kling AI、Manus、Felo 等）\n- 動態表單切換\n\n線上版：https://vibe-coding-gem.netlify.app/\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(cmd.exe /c \"cd /d D:\\自己架設AI_零基礎到大師\\CH0_Vibecoding氛圍編程\\Vibe_Coding捕夢網 && gh repo create Vibe_Coding_DreamCatcher --public --description \"\"Vibe Coding 捕夢網 v3.0 - AI 提示詞生成系統\"\" --source=. --remote=origin --push\")",
+      "Bash(powershell.exe -Command \"cd ''D:\\自己架設AI_零基礎到大師\\CH0_Vibecoding氛圍編程\\Vibe_Coding捕夢網''; gh repo create Vibe_Coding_DreamCatcher --public --description ''Vibe Coding 捕夢網 v3.0'' --source=. --remote=origin --push\")",
+      "Bash(powershell.exe -Command \"Get-Command gh -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; if (-not $?) { ''C:\\Program Files\\GitHub CLI\\gh.exe'' }\")",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" repo create Vibe_Coding_DreamCatcher --public --description \"Vibe Coding 捕夢網 v3.0 - AI 提示詞生成系統\" --source=. --remote=origin --push)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nAI 聊天助手 - 支援 OpenAI 和 Google Gemini\n\n功能：\n- Flask 後端 + 簡潔前端介面\n- 支援 OpenAI GPT 和 Google Gemini 雙 API（二選一）\n- 環境變數管理 API Key\n- 繁體中文介面\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" repo create my_first_ai_app --public --description \"AI 聊天助手 - 支援 OpenAI 和 Google Gemini 雙 API\" --source=. --remote=origin --push)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(pip install:*)"
     ],
     "deny": [],
     "ask": []

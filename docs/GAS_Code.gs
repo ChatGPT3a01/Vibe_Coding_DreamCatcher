@@ -59,7 +59,7 @@ function doGet(e) {
  *   "theme": "音樂視覺化系統",
  *   "workflow": "...",
  *   "ai_provider": "openai",
- *   "ai_model": "gpt-4o"
+ *   "ai_model": "gpt-5.6-terra"
  * }
  */
 function doPost(e) {
@@ -276,7 +276,7 @@ function testInsertData() {
     theme: '測試專案 - 音樂視覺化系統',
     workflow: '1. 上傳音樂\n2. 分析音訊\n3. 生成視覺化',
     ai_provider: 'openai',
-    ai_model: 'gpt-4o'
+    ai_model: 'gpt-5.6-terra'
   };
 
   const e = {
