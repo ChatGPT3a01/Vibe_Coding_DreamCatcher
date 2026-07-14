@@ -6,12 +6,9 @@ AI 驅動的提示詞生成系統 - 類別專屬提示詞 + AI 工具推薦
 ![Python](https://img.shields.io/badge/python-3.8+-green)
 ![License](https://img.shields.io/badge/license-個人學習使用-orange)
 
-## 線上體驗 & 原始碼
+## 線上體驗
 
-| 項目 | 連結 |
-|------|------|
-| **線上版** | https://vibe-coding-gem.netlify.app/ |
-| **GitHub** | https://github.com/ChatGPT3a01/Vibe_Coding_DreamCatcher |
+**立即使用（無需安裝）**：https://vibe-coding-gem.netlify.app/
 
 > 線上版使用者需自行提供 OpenAI 或 Google Gemini API Key，費用由使用者自行承擔。
 
@@ -29,7 +26,7 @@ v3.0 版本全新升級，提供 **10 種專案類別**，每個類別都有專�
 - **類別專屬提示詞**：每個類別有獨立的提示詞模板和輸出結構
 - **AI 工具推薦**：根據專案類別推薦最適合的 AI 工具
 - **動態表單切換**：選擇類別後自動切換對應的選項
-- **多 AI 模型支援**：OpenAI (GPT-5.6 Terra、GPT-5.6 Terra、GPT-5.6 Terra) 和 Google Gemini (2.5 Flash、2.5 Pro)
+- **多 AI 模型支援**：OpenAI (GPT-4o、GPT-4.1、GPT-5) 和 Google Gemini (2.5 Flash、2.5 Pro)
 - **科技藍紫色風格**：現代化設計，響應式介面
 
 ---
@@ -72,6 +69,8 @@ source venv/bin/activate
 #### 3. 安裝相依套件
 
 ```bash
+# Windows 需要先設定編碼
+set PYTHONUTF8=1
 pip install -r requirements.txt
 ```
 
